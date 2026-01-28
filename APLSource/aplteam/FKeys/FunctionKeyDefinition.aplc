@@ -19,7 +19,7 @@
     ⍎¨make¨ l
 
     ∇ r←Version
-      r←'FunctionKeyDefinition' '4.9.0.0' '2025-01-19'
+      r←'FunctionKeyDefinition' '4.10.0' '2025-08-02'
     ∇
 
     ⍝ ##.History
@@ -34,8 +34,8 @@
       r⍪←'F04'(LL,'⎕se.aplteam.Display ')('Display')
       r⍪←'F05'('⍎(1=≢⎕tnums)/''→⎕LC''',ER)('→⎕LC (current thread only)')
       r⍪←'F06'('')('Continue all threads (MA, defined in config)')
-      r⍪←'F07'('⍝',ER,'⍎⎕SE.aplteam.GotoQLC_AndSetStopVector',ER)('→⎕LC & set ⎕STOP')
-      r⍪←'F08'('⍝',ER,'⍎⎕SE.aplteam.GotoQLC_AndDropStop',ER)('→⎕LC & drop stop')
+      r⍪←'F07'('⎕SE.aplteam.OpenAbacus ⍝ Opens Abacus, Rumba and Fire 10.0')('Open Abacus & Rumba')
+      r⍪←'F08'('',ER)('')
       r⍪←'F09'(LL,'⍝',ER)('⍝')
       r⍪←'F10'(LL,'⎕THIS ⍝',ER)('⎕THIS')
       r⍪←'F11'('')('Full screen (Ride only)')

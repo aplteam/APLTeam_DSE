@@ -1,4 +1,4 @@
  r←Version
 ⍝ Returns the version number
 ⍝ See also `History`
-r←'APLTeam_DSE' '7.26.1' '2025-07-19'
+r←'APLTeam_DSE' '7.31.0' '2026-01-04'
