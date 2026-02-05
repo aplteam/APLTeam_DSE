@@ -57,5 +57,5 @@
  :EndIf
  {}⎕SE.UCMD'Rows on'
  :If ((,1)≡,verbose)∧0=≢⎕LX
-     About2
+     ⍞←About2
  :EndIf

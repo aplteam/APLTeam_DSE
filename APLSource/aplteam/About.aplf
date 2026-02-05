@@ -12,5 +12,5 @@
  :If a≡(⍴a)↑↑1↓⎕SI
      R←Text
  :Else
-     ⎕←Text
+     ⍞←Text
  :EndIf
