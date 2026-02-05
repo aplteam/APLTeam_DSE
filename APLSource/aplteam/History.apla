@@ -1,4 +1,8 @@
 (
+ '* 7.32.0 ⋄ 2026-02-05'
+ '  * `CommTools` updated (with an important bug fix for 20.0)'
+ '  * Bug fixes'
+ '    * `About` corrected'
  '* 7.31.0 ⋄ 2026-01-04'
  '  * OpenAbacus is now multi-platform'
  '* 7.30.0 ⋄ 2025-12-11'
