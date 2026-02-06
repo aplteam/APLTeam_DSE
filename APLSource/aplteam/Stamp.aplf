@@ -3,4 +3,4 @@
  ts←¯3↓##.APLTreeUtils2.FormatDateTime ⎕TS
  txt←' ⍝ ',⎕AN,' ',ts,' : '
  {}txt ⎕PFKEY 48
- ⎕←'Insert stamp with Ctrl+Shift+F11'
+ ⍞←'Insert stamp with Ctrl+Shift+F11',⎕UCS 10

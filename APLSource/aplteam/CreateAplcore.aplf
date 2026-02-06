@@ -13,6 +13,6 @@
          filename←'/tmp/',wsname
      :EndIf
      2 ⎕NQ'.' 'dumpws'filename
-     ⎕←'aplcore created: ',filename
+     ⍞←'aplcore created: ',filename,⎕UCS 10
  :EndIf
 ⍝Done

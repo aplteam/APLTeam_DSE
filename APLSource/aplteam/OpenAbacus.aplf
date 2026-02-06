@@ -16,15 +16,15 @@
  {}⎕SE.acre.OpenProject HOME,'Carlisle/Rumba'
  ans←'How to open the Fire project'⎕SE.CommTools.Select'Acre' 'Cider'
  :If 1≡ans
-     ⎕←⎕SE.acre.OpenProject HOME,'Carlisle/Fire2'
+     ⍞←(⎕SE.acre.OpenProject HOME,'Carlisle/Fire2'),⎕UCS 10
  :ElseIf 2≡ans
-     ⎕←⎕SE.Cider.OpenProject HOME,'Carlisle/Fire2'
+     ⍞←(⎕SE.Cider.OpenProject HOME,'Carlisle/Fire2'),⎕UCS 10
  :Else
-     ⎕←'*** Fire not opened!'
+     ⍞←'*** Project "Fire" not opened!',⎕UCS 10
  :EndIf
  path←HOME,'Carlisle/Fire2'
  ('Something is very wrong: can''t find ',path)Assert ⎕NEXISTS path
  'Current dir is now ',⎕SE.UCMD'CD ',path
  {}⎕SE.Tatin.LoadPackages'APLTreeUtils2,FilesAndDirs' '#.Fire2'
  {}#.Abacus.Main.Init 0
- ⎕←'Abacus, Rumba & Fire opened, working dir is: ',⎕SE.UCMD'cd'
+ ⍞←'Abacus, Rumba & Fire opened, working dir is: ',(⎕SE.UCMD'cd'),⎕UCS 10

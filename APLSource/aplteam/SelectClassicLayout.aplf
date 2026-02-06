@@ -4,7 +4,7 @@
      :If 1≥noOf←2037⌶2  ⍝ Session counts as one window
          1 ⎕NQ ⎕SE.mb.Layout.floating'Select'
      :Else
-         ⎕←'Could not change the session layout because there are ',(⍕noOf-1),' trace/edit windows open'
+         ⍞←'Could not change the session layout because there are ',(⍕noOf-1),' trace/edit windows open',⎕UCS 10
          r←0
      :EndIf
  :EndIf

@@ -1,10 +1,10 @@
  Reset
 ⍝ General Reset function
  :If 1<⍴⎕LC
-     →0,⎕←'First clear SI by executing:',(⎕UCS 13),')RESET'
+     →0,⍞←'First clear SI by executing:',(⎕UCS 13),')RESET',⎕UCS 10
  :EndIf
  :If 1<⍴⎕TNUMS
-     →0,⎕←'First stop running threads by executing:',(⎕UCS 13),')RESET'
+     →0,⍞←'First stop running threads by executing:',(⎕UCS 13),')RESET',⎕UCS 10
  :EndIf
  ⎕FUNTIE ⎕FNUMS
  ⎕NUNTIE ⎕NNUMS

@@ -21,7 +21,7 @@
  :CaseList '??' '-??' ⍝ ]?? and ] -?? now gives more help on each cmd
      in←'?+'
  :Case '?+'
-     ⎕←']?+ is deprecated. Please use ]??'
+     ⍞←']?+ is deprecated. Please use ]??',⎕UCS 10
      →0
  :EndSelect
 
@@ -31,7 +31,7 @@
  notQ←'⎕←'≢nma←(~' '∊nma)/nma←(⌽∨\⌽<\('←'=in)>∨\in∊'''"')/in
  dcl←'*'∊4⍴⎕STACK                             ⍝ were we at Desk Calculator Level?
  :If notQ∧(1<⍴nma)>0 2 9∊⍨THIS.⎕NC ¯1↓nma     ⍝ is the assignment legal?
-     ur←'* assignment syntax error' ⋄ ur ⎕SIGNAL dcl↓2 ⋄ ⎕←ur ⋄ →
+     ur←'* assignment syntax error' ⋄ ur ⎕SIGNAL dcl↓2 ⋄ ⍞←ur,⎕UCS 10 ⋄ →
  :EndIf
  →(⍴in←(⍴nma)↓in)↓0                           ⍝ ]v← is the same as ]
 
@@ -43,7 +43,7 @@
  :If (0 2∊⍨10|⎕DR ur)∧1∊⍴⍴ur
  :AndIf (2↑ur)≡BS,'*'                         ⍝ error signature
      ur~←BS
-     ur ⎕SIGNAL dcl↓911 ⋄ ⎕←ur ⋄ →0           ⍝ signal error only if called by a program
+     ur ⎕SIGNAL dcl↓911 ⋄ ⍞←ur,⎕UCS 10 ⋄ →0   ⍝ signal error only if called by a program
  :EndIf
 
  →(1=⍴nma)⍴0                                  ⍝ ]←cmd    discard result
@@ -53,7 +53,7 @@
  :ElseIf 0∊⍴nma
      r←ur                                     ⍝ no '←'   return result by this fn
  :ElseIf ~notQ
-     {⎕←⌽rlb⌽⍵}¨↓⎕FMT ur                      ⍝ ]⎕←      display line by line
+     {⍞←(⌽rlb⌽⍵),⎕UCS 10}¨↓⎕FMT ur            ⍝ ]⎕←      display line by line
  :Else
      {THIS⍎nma,'⍵'}ur                         ⍝ ]xx←cmd  store result in xx in calling namespace
  :EndIf

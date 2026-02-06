@@ -15,9 +15,9 @@
      my_ts←format my
      proj_ts←format proj
      :If my_ts>proj_ts
-         ⎕←'Function key definition found in:'
-         ⎕←⊃⎕NPARTS filename
-         ⎕←'is better then the project''s one and therefore loaded!'
+         ⍞←'Function key definition found in:',⎕UCS 10
+         ⍞←(⊃⎕NPARTS filename),⎕UCS 10
+         ⍞←'is better then the project''s one and therefore loaded!',⎕UCS 10
          body←⊃⎕NGET filename
          FKeys.⎕FIX body
          :If YesOrNo'Would you like to execute acre''s "SetChanged" to make this version part of the project?'

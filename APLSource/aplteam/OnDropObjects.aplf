@@ -9,7 +9,7 @@
 ⍝ * For anything else the fully qualified filename is printed.
 ⍝ If however the control key was pressed during the drag'n-drop operation than the current dir
 ⍝ is changed to that directory or, in case of a file, to the directory holding that file.\\
-⍝ Version 2.7.1 ⋄ 2024-08-03
+⍝ Version 2.8.0 ⋄ 2026-02-06
 ⍝ Kai Jaeger
  ⎕IO←1 ⋄ ⎕ML←1
  (obj event files dummy shiftState)←5↑msg
@@ -19,9 +19,9 @@
          'I get mixed signals I''m afraid...'⎕SIGNAL 11
      :Else
          :If ⎕SE.FilesAndDirs.IsDir folder←1⊃files
-             ⎕←'      ]cd ',folder
+             ⍞←'      ]cd ',folder,⎕UCS 10
          :ElseIf ⎕SE.FilesAndDirs.IsDir folder←{⎕IO⊃⎕SE.APLTreeUtils2.SplitPath ⍵}1⊃files
-             ⎕←'      ]cd ',folder
+             ⍞←'      ]cd ',folder,⎕UCS 10
          :Else
              11 ⎕SIGNAL⍨'Folder "',folder,'" does not exist?!'
          :EndIf
@@ -34,17 +34,17 @@
          :Case 0
              :If 'apl-dependencies.txt'≡⊃{⍺,⍵}/1↓⎕NPARTS thisOne
              :AndIf 9=⎕SE.⎕NC'Tatin'
-                 ⎕←'      ]TATIN.LoadDependencies ',(⊃⎕NPARTS thisOne),' #'
+                 ⍞←'      ]TATIN.LoadDependencies ',(⊃⎕NPARTS thisOne),' #',⎕UCS 10
              :ElseIf ⎕SE.FilesAndDirs.IsDir thisOne
                  :If ⎕SE.FilesAndDirs.IsFile thisOne,'/cider.config'
-                     ⎕←'      ]Cider.OpenProject "',thisOne,'"'
+                     ⍞←'      ]Cider.OpenProject "',thisOne,'"',⎕UCS 10
                  :ElseIf ⎕SE.FilesAndDirs.IsFile thisOne,'/apl-dependencies.txt'
-                     ⎕←'      ]TATIN.LoadDependencies "',thisOne,'" #'
+                     ⍞←'      ]TATIN.LoadDependencies "',thisOne,'" #',⎕UCS 10
                  :EndIf
              :Else
                  :Select thisExtension
                  :Case 'DWS'
-                     ⎕←'      )XLOAD ',{b←' '∊⍵ ⋄ (b/'"'),⍵,(b/'"')}thisOne
+                     ⍞←'      )XLOAD ',({b←' '∊⍵ ⋄ (b/'"'),⍵,(b/'"')}thisOne),⎕UCS 10
                  :CaseList 'DYALOG' 'APLF' 'APLN' 'APLC' 'APLO'
                      :If 9=⎕NC'⎕SE.SALT'
                          :If (,'#')≡,1⊃⎕NSI
@@ -52,27 +52,27 @@
                          :Else
                              tp←' -Target=',(1⊃⎕NSI),''''
                          :EndIf
-                         ⎕←'      ⎕SE.SALT.Load ''',thisOne,'',tp
+                         ⍞←'      ⎕SE.SALT.Load ''',thisOne,'',tp,⎕UCS 10
                      :EndIf
                  :Case 'DEMO'
-                     ⎕←'      ]demo ',thisOne
+                     ⍞←'      ]demo ',thisOne,⎕UCS 10
                  :Else
                      :If 'aplcore'{⍺≡##.APLTreeUtils2.Lowercase(⍴⍺)↑⍵}2⊃##.APLTreeUtils2.SplitPath thisOne
-                         ⎕←'      )COPY ',{b←' '∊⍵ ⋄ (b/'"'),⍵,(b/'"')}thisOne,'.'
+                         ⍞←'      )COPY ',({b←' '∊⍵ ⋄ (b/'"'),⍵,(b/'"')}thisOne,'.'),⎕UCS 10
                      :Else
                          :If ##.FilesAndDirs.Exists thisOne
                              :If ##.FilesAndDirs.IsFile thisOne,'\acre.config'
-                                 ⎕←'      ]acre.OpenProject "',thisOne,'" '
+                                 ⍞←'      ]acre.OpenProject "',thisOne,'" ',⎕UCS 10
                              :Else
-                                 ⎕←'"',({b←' '∊⍵ ⋄ (b/'"'),⍵,(b/'"')}thisOne),'"'
+                                 ⍞←'"',({b←' '∊⍵ ⋄ (b/'"'),⍵,(b/'"')}thisOne),'"',⎕UCS 10
                                  list←⎕SE.SALT.List thisOne
                                  :If 1<⊃⍴list
                                  :AndIf 1 YesOrNo'Do you want to execute SALT''s "List" command on that folder?'
-                                     ⎕←{1<⊃⍴l←⎕SE.SALT.List ⍵:l ⋄ ⍵}thisOne
+                                     ⍞←({1<⊃⍴l←⎕SE.SALT.List ⍵:l ⋄ ⍵}thisOne),⎕UCS 10
                                  :EndIf
                              :EndIf
                          :Else
-                             ⎕←thisOne
+                             ⍞←thisOne,⎕UCS 10
                          :EndIf
                      :EndIf
                  :EndSelect
