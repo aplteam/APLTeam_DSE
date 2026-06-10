@@ -1,0 +1,16 @@
+ {HOME}←OpenAbacusAndRumba
+ :If 0=⎕SE.⎕NC'acre'
+     {}⎕SE.UCMD'acre.Version'  ⍝ Enforce load
+ :EndIf
+ :Select ##.APLTreeUtils2.GetOperatingSystem ⍬
+ :Case 'Win'
+     HOME←'C:\Users\kai\Projects\'
+ :Case 'Lin'
+     HOME←'/home/kai/Projects/'
+ :Case 'Mac' ⍝ ?!
+     HOME←'/Users/kai/Projects/'
+ :Else
+     ∘∘∘ ⍝ Huh?!
+ :EndSelect
+ {}⎕SE.acre.OpenProject HOME,'Carlisle/Abacus'
+ {}⎕SE.acre.OpenProject HOME,'Carlisle/Rumba'

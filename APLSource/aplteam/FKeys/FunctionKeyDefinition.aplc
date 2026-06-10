@@ -9,7 +9,7 @@
 ⍝ Note that you can use the private function `IfAtLeastVersion` to check for a minimum version of
 ⍝ Dyalog APL currently  running.\\
 ⍝ Kai Jaeger\\
-⍝ 2024-01-28
+⍝ 2026-03-07
 
 
     ⎕IO←1 ⋄ ⎕ML←3 ⋄ ⎕WX←3
@@ -34,8 +34,8 @@
       r⍪←'F04'(LL,'⎕se.aplteam.Display ')('Display')
       r⍪←'F05'('⍎(1=≢⎕tnums)/''→⎕LC''',ER)('→⎕LC (current thread only)')
       r⍪←'F06'('')('Continue all threads (MA, defined in config)')
-      r⍪←'F07'('⎕SE.aplteam.OpenAbacus ⍝ Opens Abacus, Rumba and Fire 10.0')('Open Abacus & Rumba')
-      r⍪←'F08'('',ER)('')
+      r⍪←'F07'('⎕SE.aplteam.OpenFireAndAbacus ⍝ Opens Abacus, Rumba and Fire 10.0')('Open Fire 10.0 & Abacus & Rumba')
+      r⍪←'F08'('⎕SE.aplteam.OpenMeddyAndAbacus ⍝ Opens Abacus, Rumba and Meddy 6.0')('Open Meddy 6..0 & Abacus & Rumba')
       r⍪←'F09'(LL,'⍝',ER)('⍝')
       r⍪←'F10'(LL,'⎕THIS ⍝',ER)('⎕THIS')
       r⍪←'F11'('')('Full screen (Ride only)')
@@ -59,7 +59,7 @@
       r⍪←'Ctrl+F03'(PV)('Show previous hit (PV)')
       r⍪←'Ctrl+F04'(LL,'⊣⎕SE.Link.Expunge ''''',LC)('⎕SE.Link.Expunge')
       r⍪←'Ctrl+F05'(AC)('Align comments (AC)')
-      r⍪←'Ctrl+F06'(CP,JP,PT,ER,JP)('Copy & execute in session')
+      r⍪←'Ctrl+F06'('⎕SE.aplteam.List ')('List contents of namespace')
       r⍪←'Ctrl+F07'(BP)('Toggle stop (BP)')
       r⍪←'Ctrl+F08'('⎕SE.aplteam.Box',ER)('Toggle boxing')
       r⍪←'Ctrl+F09'(LL,']Udebug ')('Toggle Udebug')

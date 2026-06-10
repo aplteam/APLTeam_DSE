@@ -1,0 +1,27 @@
+ OpenFireAndAbacus;HOME;ans;path;flag
+ HOME←OpenAbacusAndRumba
+ ans←'How to open the Fire project'⎕SE.CommTools.Select'Acre' 'Cider'
+ :If 1≡ans
+     ⍞←(⎕SE.acre.OpenProject HOME,'Carlisle/Fire2'),⎕UCS 10
+     flag←1
+ :ElseIf 2≡ans
+     ⍞←(⎕SE.Cider.OpenProject HOME,'Carlisle/Fire2'),⎕UCS 10
+     flag←1
+ :Else
+     ⍞←'*** Project "Fire" not opened!',⎕UCS 10
+     flag←0
+ :EndIf
+ path←HOME,'Carlisle/Fire2'
+ :If ⎕NEXISTS path
+     {}⎕SE.UCMD'CD ',path
+     ⎕←'Current dir is now ',path
+ :Else
+     ⎕←'Not found: ',path
+ :EndIf
+ :If 9=⎕SE.⎕NC'Tatin'
+     {}⎕SE.Tatin.LoadPackages'APLTreeUtils2,FilesAndDirs' '#.Fire2'
+ :Else
+     ⎕←'Could not load Tatin packages, Tatin is not available in ⎕SE'
+ :EndIf
+ {}#.Abacus.Main.Init 0
+ ⍞←'Abacus, Rumba',(flag/'& Fire'),' opened, working dir is: ',(⎕SE.UCMD'cd'),⎕UCS 10
