@@ -1,0 +1,5 @@
+ r←SetStop dummy
+ r←''
+ :If 1<≢⎕LC
+     ∘∘∘
+ :EndIf

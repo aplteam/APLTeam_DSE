@@ -1,0 +1,15 @@
+ HOME←GetAbacusAndFireHome;path
+ :If 0=⎕SE.⎕NC'acre'
+     {}⎕SE.UCMD'acre.Version'  ⍝ Enforce load
+ :EndIf
+ path←'Carlisle\Fire+Abacus'
+ :Select ##.APLTreeUtils2.GetOperatingSystem ⍬
+ :Case 'Win'
+     HOME←'C:\Users\kai\Projects\',path
+ :Case 'Lin'
+     HOME←'/home/kai/Projects/',path
+ :Case 'Mac' ⍝ ?!
+     HOME←'/Users/kai/Projects/',path
+ :Else
+     ∘∘∘ ⍝ Huh?!
+ :EndSelect

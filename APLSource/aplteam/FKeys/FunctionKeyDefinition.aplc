@@ -34,7 +34,7 @@
       r⍪←'F04'(LL,'⎕se.aplteam.Display ')('Display')
       r⍪←'F05'('⍎(1=≢⎕tnums)/''→⎕LC''',ER)('→⎕LC (current thread only)')
       r⍪←'F06'('')('Continue all threads (MA, defined in config)')
-      r⍪←'F07'('⎕SE.aplteam.OpenFireAndAbacus ⍝ Opens Abacus, Rumba and Fire 10.0')('Open Fire 10.0 & Abacus & Rumba')
+      r⍪←'F07'('⎕SE.aplteam.Open_FireAbacusRumba ⍝ Opens Abacus, Rumba and Fire 10.0')('Open Fire 10.0 & Abacus & Rumba')
       r⍪←'F08'('⎕SE.aplteam.OpenMeddyAndAbacus ⍝ Opens Abacus, Rumba and Meddy 6.0')('Open Meddy 6..0 & Abacus & Rumba')
       r⍪←'F09'(LL,'⍝',ER)('⍝')
       r⍪←'F10'(LL,'⎕THIS ⍝',ER)('⎕THIS')
@@ -47,7 +47,7 @@
       r⍪←'Shift+F04'(']latest')(']Latest ')
       r⍪←'Shift+F05'('∘∘∘ ')('Inject break point (∘∘∘)')
       r⍪←'Shift+F06'(BH,ER)('Run to exit')
-      r⍪←'Shift+F07'('⎕TRAP')('⎕TRAP')
+      r⍪←'Shift+F07'(LL,'⎕TRAP ⍝',LC)('⎕TRAP')
       r⍪←'Shift+F08'('')('Toggle language bar (Ride only)')
       r⍪←'Shift+F09'('')('')  ⍝ Shift+F09 does not work for some reason
       r⍪←'Shift+F10'('')('(Reserved for context menu)')
