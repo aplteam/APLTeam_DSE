@@ -75,7 +75,7 @@
       r⍪←'Ctrl+Shift+F06'(LL,']APLGit2.')(']APLGit2.')
       r⍪←'Ctrl+Shift+F07'(LL,']APLGit2.Status ')(']Git.Status')
       r⍪←'Ctrl+Shift+F08'(LL,']APLGit2.OpenGitShell')(']Git.OpenGitShell')
-      r⍪←'Ctrl+Shift+F09'(LL,']APLGit2.Commit -m=""',LC)(']Git.Commit -m=""')
+      r⍪←'Ctrl+Shift+F09'(LL,']APLGit2.Commit -m=''''',LC)(']Git.Commit -m=''''')
       r⍪←'Ctrl+Shift+F10'(LL,']Tatin.')(']Tatin.')
       r⍪←'Ctrl+Shift+F11'(LL,']Tatin.ListTatinDependencies',ER)(']Tatin.ListTatinDependencies')
       r⍪←'Ctrl+Shift+F12'(LL,']Tatin.ListRegistries',ER)(']Tatin.ListRegistries')
