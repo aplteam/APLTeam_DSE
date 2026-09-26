@@ -1,35 +1,35 @@
  Clear;list;bool
  :If 9=⎕SE.⎕NC'acre'
  :AndIf 0<≢list←⎕SE.acre.Projects''
-     ⍞←'Currently opened acre-managed projects:',⎕UCS 10
+     ⍞←'Currently opened acre-managed projects:',⎕UCS 13
      ⍞←list
-     ⍞←⎕UCS 10
+     ⍞←⎕UCS 13
      :If 1 ##.CommTools.YesOrNo'Are you sure that you want to close all acre-managed projects?'
          {}⎕SE.acre.CloseProject list[;⎕IO]
-         ⍞←'acre project',((1<≢list)/'s'),' closed: ',⎕UCS 10
+         ⍞←'acre project',((1<≢list)/'s'),' closed: ',⎕UCS 13
          ⍞←⍪list[;⎕IO]
-         ⍞←⎕UCS 10
+         ⍞←⎕UCS 13
      :Else
          :Return
      :EndIf
  :EndIf
  :If 9=⎕SE.⎕NC'Cider'
  :AndIf 0<≢list←⎕SE.Cider.ListOpenProjects 0
-     ⍞←'Currently opened Cider-managed projects:',⎕UCS 10
+     ⍞←'Currently opened Cider-managed projects:',⎕UCS 13
      ⍞←list
-     ⍞←,⎕UCS 10
+     ⍞←,⎕UCS 13
      :If 1 ##.CommTools.YesOrNo'Are you sure that you want to close all Cider-managed projects?'
          {}⎕SE.Cider.CloseProject ⍬
-         ⍞←'Cider project',((1<≢list)/'s'),' closed: ',⎕UCS 10
+         ⍞←'Cider project',((1<≢list)/'s'),' closed: ',⎕UCS 13
          ⍞←⍪list[;⎕IO]
-         ⍞←⎕UCS 10
+         ⍞←⎕UCS 13
      :Else
          :Return
      :EndIf
  :EndIf
  :If 0<≢#.⎕NL 2 3 4 9
-     ⍞←'      ⎕EX ⎕NL ⍳16    ⍝ )CLEAR causes a Rumba problem, see <02006>',⎕UCS 10
+     ⍞←'      ⎕EX ⎕NL ⍳16    ⍝ )CLEAR causes a Rumba problem, see <02006>',⎕UCS 13
  :Else
-     ⍞←'The workspace is apparently empty',⎕UCS 10
+     ⍞←'The workspace is apparently empty',⎕UCS 13
  :EndIf
 ⍝Done

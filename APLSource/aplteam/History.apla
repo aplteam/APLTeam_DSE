@@ -1,4 +1,6 @@
 (
+ '* 7.33.0 ⋄ 2026-09-25'
+ '  * All ⍞←...⎕UCS 10 changed to ⍞←...⎕UCS 13'
  '* 7.32.0 ⋄ 2026-09-01'
  '  * New location of the Projects\ folder is honoured'
  '    * `OpenFire` introduced '

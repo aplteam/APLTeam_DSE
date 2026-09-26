@@ -112,11 +112,11 @@
           ind←(allFkeys)⍳2↑¨shortcuts[;3]
           bool←0<↑∘⍴¨r[;2]
           :If 1∊bool[ind]
-              ⍞←'Defined as F-KEY but also defined in Dyalog config ("Keyboard Shortcuts" tab):',⎕UCS 10
+              ⍞←'Defined as F-KEY but also defined in Dyalog config ("Keyboard Shortcuts" tab):',⎕UCS 13
               ind2←bool/(2↑¨shortcuts[;3])⍳allFkeys
               bool2←ind2≤1↑⍴shortcuts
-              ⍞←'  F-Keys: ',(↑{⍺,',',⍵}/bool[ind]/r[ind;1]),,⎕UCS 10
-              ⍞←'  Shortcuts: ',(↑{⍺,',',⍵}/2⊃¨⎕NPARTS¨((2↑¨shortcuts[;3])∊(0<↑∘⍴¨r[;2])⌿allFkeys)⌿shortcuts[;2]),⎕UCS 10
+              ⍞←'  F-Keys: ',(↑{⍺,',',⍵}/bool[ind]/r[ind;1]),,⎕UCS 13
+              ⍞←'  Shortcuts: ',(↑{⍺,',',⍵}/2⊃¨⎕NPARTS¨((2↑¨shortcuts[;3])∊(0<↑∘⍴¨r[;2])⌿allFkeys)⌿shortcuts[;2]),⎕UCS 13
               ∘∘∘             ⍝ deliberate stop: you need to sort this out!
           :EndIf
           :If 1∊bool←0=↑∘⍴¨r[ind;3]

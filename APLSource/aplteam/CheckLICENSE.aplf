@@ -9,12 +9,12 @@
      :If ⎕NEXISTS path,'/LICENSE'
          txt←⊃⎕NGET path,'/LICENSE'
          :If ∨/'APL Team'⍷txt
-             ⍞←'>>> ATTENTION: The file LICENSE in ',path,' contains the string "APL Team"',⎕UCS 10
+             ⍞←'>>> ATTENTION: The file LICENSE in ',path,' contains the string "APL Team"',⎕UCS 13
          :EndIf
          :If ~∨/'copyright'⍷⎕C txt
-             ⍞←'>>> ATTENTION: The file LICENSE in ',path,' does NOT contain "Copyright"',⎕UCS 10
+             ⍞←'>>> ATTENTION: The file LICENSE in ',path,' does NOT contain "Copyright"',⎕UCS 13
          :EndIf
      :Else
-         ⍞←'>>> ATTENTION: There is no file LICENSE in ',path,⎕UCS 10
+         ⍞←'>>> ATTENTION: There is no file LICENSE in ',path,⎕UCS 13
      :EndIf
  :EndIf

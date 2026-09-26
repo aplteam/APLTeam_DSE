@@ -19,9 +19,9 @@
          'I get mixed signals I''m afraid...'⎕SIGNAL 11
      :Else
          :If ⎕SE.FilesAndDirs.IsDir folder←1⊃files
-             ⍞←'      ]cd ',folder,⎕UCS 10
+             ⍞←'      ]cd ',folder,⎕UCS 13
          :ElseIf ⎕SE.FilesAndDirs.IsDir folder←{⎕IO⊃⎕SE.APLTreeUtils2.SplitPath ⍵}1⊃files
-             ⍞←'      ]cd ',folder,⎕UCS 10
+             ⍞←'      ]cd ',folder,⎕UCS 13
          :Else
              11 ⎕SIGNAL⍨'Folder "',folder,'" does not exist?!'
          :EndIf
@@ -34,17 +34,17 @@
          :Case 0
              :If 'apl-dependencies.txt'≡⊃{⍺,⍵}/1↓⎕NPARTS thisOne
              :AndIf 9=⎕SE.⎕NC'Tatin'
-                 ⍞←'      ]TATIN.LoadDependencies ',(⊃⎕NPARTS thisOne),' #',⎕UCS 10
+                 ⍞←'      ]TATIN.LoadDependencies ',(⊃⎕NPARTS thisOne),' #',⎕UCS 13
              :ElseIf ⎕SE.FilesAndDirs.IsDir thisOne
                  :If ⎕SE.FilesAndDirs.IsFile thisOne,'/cider.config'
-                     ⍞←'      ]Cider.OpenProject "',thisOne,'"',⎕UCS 10
+                     ⍞←'      ]Cider.OpenProject "',thisOne,'"',⎕UCS 13
                  :ElseIf ⎕SE.FilesAndDirs.IsFile thisOne,'/apl-dependencies.txt'
-                     ⍞←'      ]TATIN.LoadDependencies "',thisOne,'" #',⎕UCS 10
+                     ⍞←'      ]TATIN.LoadDependencies "',thisOne,'" #',⎕UCS 13
                  :EndIf
              :Else
                  :Select thisExtension
                  :Case 'DWS'
-                     ⍞←'      )XLOAD ',({b←' '∊⍵ ⋄ (b/'"'),⍵,(b/'"')}thisOne),⎕UCS 10
+                     ⍞←'      )XLOAD ',({b←' '∊⍵ ⋄ (b/'"'),⍵,(b/'"')}thisOne),⎕UCS 103
                  :CaseList 'DYALOG' 'APLF' 'APLN' 'APLC' 'APLO'
                      :If 9=⎕NC'⎕SE.SALT'
                          :If (,'#')≡,1⊃⎕NSI
@@ -52,27 +52,27 @@
                          :Else
                              tp←' -Target=',(1⊃⎕NSI),''''
                          :EndIf
-                         ⍞←'      ⎕SE.SALT.Load ''',thisOne,'',tp,⎕UCS 10
+                         ⍞←'      ⎕SE.SALT.Load ''',thisOne,'',tp,⎕UCS 13
                      :EndIf
                  :Case 'DEMO'
-                     ⍞←'      ]demo ',thisOne,⎕UCS 10
+                     ⍞←'      ]demo ',thisOne,⎕UCS 13
                  :Else
                      :If 'aplcore'{⍺≡##.APLTreeUtils2.Lowercase(⍴⍺)↑⍵}2⊃##.APLTreeUtils2.SplitPath thisOne
-                         ⍞←'      )COPY ',({b←' '∊⍵ ⋄ (b/'"'),⍵,(b/'"')}thisOne,'.'),⎕UCS 10
+                         ⍞←'      )COPY ',({b←' '∊⍵ ⋄ (b/'"'),⍵,(b/'"')}thisOne,'.'),⎕UCS 13
                      :Else
                          :If ##.FilesAndDirs.Exists thisOne
                              :If ##.FilesAndDirs.IsFile thisOne,'\acre.config'
-                                 ⍞←'      ]acre.OpenProject "',thisOne,'" ',⎕UCS 10
+                                 ⍞←'      ]acre.OpenProject "',thisOne,'" ',⎕UCS 13
                              :Else
-                                 ⍞←'"',({b←' '∊⍵ ⋄ (b/'"'),⍵,(b/'"')}thisOne),'"',⎕UCS 10
+                                 ⍞←'"',({b←' '∊⍵ ⋄ (b/'"'),⍵,(b/'"')}thisOne),'"',⎕UCS 13
                                  list←⎕SE.SALT.List thisOne
                                  :If 1<⊃⍴list
                                  :AndIf 1 YesOrNo'Do you want to execute SALT''s "List" command on that folder?'
-                                     ⍞←({1<⊃⍴l←⎕SE.SALT.List ⍵:l ⋄ ⍵}thisOne),⎕UCS 10
+                                     ⍞←({1<⊃⍴l←⎕SE.SALT.List ⍵:l ⋄ ⍵}thisOne),⎕UCS 13
                                  :EndIf
                              :EndIf
                          :Else
-                             ⍞←thisOne,⎕UCS 10
+                             ⍞←thisOne,⎕UCS 13
                          :EndIf
                      :EndIf
                  :EndSelect
