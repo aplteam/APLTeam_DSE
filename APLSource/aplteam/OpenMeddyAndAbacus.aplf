@@ -1,12 +1,9 @@
- OpenMeddyAndAbacus;HOME;path
- HOME←OpenAbacusAndRumba
- ⍞←(⎕SE.Cider.OpenProject HOME,'APL-cation/Meddy2'),⎕UCS 13
- path←HOME,'APL-cation/Meddy2'
- :If ⎕NEXISTS path
-     {}⎕SE.UCMD'CD ',path
-     ⎕←'Current dir is now ',path
- :Else
-     ⎕←'Not found: ',path
- :EndIf
+ OpenMeddyAndAbacus;HOME
+ HOME←'expand'##.FilesAndDirs.NormalizePath GetAbacusAndFireHome,'/../Meddy&Abacus'
+ {}⎕SE.acre.OpenProject HOME,'/Abacus'
+ {}⎕SE.acre.OpenProject HOME,'/Rumba'
+ ⍞←(⎕SE.Cider.OpenProject HOME,'/Meddy-10.0'),⎕UCS 13
+ {}⎕SE.UCMD'CD ',HOME,'/Meddy-10.0'
+ ⎕←'Current dir is now ',⎕SE.FilesAndDirs.PWD
  {}#.Abacus.Main.Init 0
- ⍞←'Meddy 6.0 & Abacus & Rumba opened, working dir is: ',(⎕SE.UCMD'cd'),⎕UCS 13
+ ⍞←'Meddy 10.0 & Abacus & Rumba opened, working dir is: ',(⎕SE.UCMD'cd'),⎕UCS 13
