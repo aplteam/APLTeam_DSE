@@ -19,5 +19,5 @@ Which implies that all development is made in the project of course: _**don't** 
 
 Kai Jaeger ⋄ 2023-02-11
 
-Latest update 2025-07-19
+Latest update 2026-12-14
 
