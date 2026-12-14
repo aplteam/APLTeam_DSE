@@ -44,7 +44,7 @@
              :Else
                  :Select thisExtension
                  :Case 'DWS'
-                     ⍞←'      )XLOAD ',({b←' '∊⍵ ⋄ (b/'"'),⍵,(b/'"')}thisOne),⎕UCS 103
+                     ⍞←'      )XLOAD ',({b←' '∊⍵ ⋄ (b/'"'),⍵,(b/'"')}thisOne),⎕UCS 13
                  :CaseList 'DYALOG' 'APLF' 'APLN' 'APLC' 'APLO'
                      :If 9=⎕NC'⎕SE.SALT'
                          :If (,'#')≡,1⊃⎕NSI
